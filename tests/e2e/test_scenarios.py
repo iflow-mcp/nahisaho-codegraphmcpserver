@@ -221,8 +221,8 @@ class TestCodebaseAnalysisScenario:
         2. indexerでインデックス
         3. GraphEngineでクエリ
         """
-        from codegraph_mcp.core.graph import GraphEngine, GraphQuery
-        from codegraph_mcp.core.indexer import Indexer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine, GraphQuery
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.indexer import Indexer
 
         # 1. サンプルプロジェクトを作成
         create_sample_project(temp_repo)
@@ -256,8 +256,8 @@ class TestCodebaseAnalysisScenario:
         1. サンプルコードをインデックス
         2. エンティティ間の関係を検索
         """
-        from codegraph_mcp.core.graph import GraphEngine, GraphQuery
-        from codegraph_mcp.core.indexer import Indexer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine, GraphQuery
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.indexer import Indexer
 
         # 1. サンプルプロジェクトを作成
         create_sample_project(temp_repo)
@@ -293,8 +293,8 @@ class TestCodebaseAnalysisScenario:
         1. インデックスを作成
         2. モジュールの依存関係を取得
         """
-        from codegraph_mcp.core.graph import GraphEngine, GraphQuery
-        from codegraph_mcp.core.indexer import Indexer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine, GraphQuery
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.indexer import Indexer
 
         create_sample_project(temp_repo)
 
@@ -333,8 +333,8 @@ class TestIncrementalUpdateScenario:
         3. インクリメンタル更新
         4. 更新されたグラフを検証
         """
-        from codegraph_mcp.core.graph import GraphEngine, GraphQuery
-        from codegraph_mcp.core.indexer import Indexer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine, GraphQuery
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.indexer import Indexer
 
         # 1. 初期プロジェクトを作成してインデックス
         create_sample_project(temp_repo)
@@ -404,8 +404,8 @@ class TestMultiLanguageScenario:
         2. 両言語をインデックス
         3. 両言語のエンティティが検出されることを確認
         """
-        from codegraph_mcp.core.graph import GraphEngine, GraphQuery
-        from codegraph_mcp.core.indexer import Indexer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine, GraphQuery
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.indexer import Indexer
 
         # 1. Python + TypeScript プロジェクトを作成
         create_sample_project(temp_repo)
@@ -512,8 +512,8 @@ class TestStatisticsScenario:
         """
         シナリオ: 包括的な統計情報を取得する
         """
-        from codegraph_mcp.core.graph import GraphEngine
-        from codegraph_mcp.core.indexer import Indexer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.indexer import Indexer
 
         create_sample_project(temp_repo)
 

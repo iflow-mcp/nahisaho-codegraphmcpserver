@@ -10,8 +10,8 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from codegraph_mcp.config import Config
-from codegraph_mcp.core.parser import Entity, EntityType, Location
+from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import Entity, EntityType, Location
 
 
 # Fixtures
@@ -63,7 +63,7 @@ class TestToolRegistration:
         """Verify 14 tools are defined."""
         from mcp.server import Server
 
-        from codegraph_mcp.mcp.tools import register
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import register
 
         server = Server("test")
         config = Config(repo_path=Path("/tmp"))
@@ -101,7 +101,7 @@ class TestQueryCodebaseTool:
     @pytest.mark.asyncio
     async def test_query_codebase_handler(self, config: Config):
         """Test query_codebase handler."""
-        from codegraph_mcp.mcp.tools import _handle_query_codebase
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_query_codebase
 
         mock_engine = AsyncMock()
         mock_result = MagicMock()
@@ -124,7 +124,7 @@ class TestFindDependenciesTool:
     @pytest.mark.asyncio
     async def test_find_dependencies_handler(self, config: Config):
         """Test find_dependencies handler."""
-        from codegraph_mcp.mcp.tools import _handle_find_dependencies
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_find_dependencies
 
         mock_engine = AsyncMock()
         mock_result = MagicMock()
@@ -147,7 +147,7 @@ class TestFindCallersTool:
     @pytest.mark.asyncio
     async def test_find_callers_handler(self, config: Config, mock_entity: Entity):
         """Test find_callers handler."""
-        from codegraph_mcp.mcp.tools import _handle_find_callers
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_find_callers
 
         mock_engine = AsyncMock()
         mock_engine.find_callers.return_value = [mock_entity]
@@ -169,7 +169,7 @@ class TestFindCalleesTool:
     @pytest.mark.asyncio
     async def test_find_callees_handler(self, config: Config, mock_entity: Entity):
         """Test find_callees handler."""
-        from codegraph_mcp.mcp.tools import _handle_find_callees
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_find_callees
 
         mock_engine = AsyncMock()
         mock_engine.find_callees.return_value = [mock_entity]
@@ -190,7 +190,7 @@ class TestGetCodeSnippetTool:
     @pytest.mark.asyncio
     async def test_get_code_snippet_found(self, config: Config, mock_entity: Entity):
         """Test get_code_snippet when entity found."""
-        from codegraph_mcp.mcp.tools import _handle_get_code_snippet
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_get_code_snippet
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = mock_entity
@@ -207,7 +207,7 @@ class TestGetCodeSnippetTool:
     @pytest.mark.asyncio
     async def test_get_code_snippet_not_found(self, config: Config):
         """Test get_code_snippet when entity not found."""
-        from codegraph_mcp.mcp.tools import _handle_get_code_snippet
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_get_code_snippet
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = None
@@ -227,7 +227,7 @@ class TestReadFileTool:
     @pytest.mark.asyncio
     async def test_read_file_full(self, temp_repo: Path, config: Config):
         """Test reading full file."""
-        from codegraph_mcp.mcp.tools import _handle_read_file
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_read_file
 
         mock_engine = AsyncMock()
 
@@ -243,7 +243,7 @@ class TestReadFileTool:
     @pytest.mark.asyncio
     async def test_read_file_range(self, temp_repo: Path, config: Config):
         """Test reading file with line range."""
-        from codegraph_mcp.mcp.tools import _handle_read_file
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_read_file
 
         mock_engine = AsyncMock()
 
@@ -259,7 +259,7 @@ class TestReadFileTool:
     @pytest.mark.asyncio
     async def test_read_file_not_found(self, temp_repo: Path, config: Config):
         """Test reading nonexistent file."""
-        from codegraph_mcp.mcp.tools import _handle_read_file
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_read_file
 
         mock_engine = AsyncMock()
 
@@ -278,7 +278,7 @@ class TestReindexTool:
     @pytest.mark.asyncio
     async def test_reindex_incremental(self, temp_repo: Path, config: Config):
         """Test incremental reindex."""
-        from codegraph_mcp.mcp.tools import _handle_reindex
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_reindex
 
         mock_engine = AsyncMock()
 
@@ -298,7 +298,7 @@ class TestExecuteCommandTool:
     @pytest.mark.asyncio
     async def test_execute_simple_command(self, temp_repo: Path, config: Config):
         """Test executing simple command."""
-        from codegraph_mcp.mcp.tools import _handle_execute_command
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_execute_command
 
         mock_engine = AsyncMock()
 
@@ -315,7 +315,7 @@ class TestExecuteCommandTool:
     @pytest.mark.asyncio
     async def test_execute_command_timeout(self, temp_repo: Path, config: Config):
         """Test command timeout with long-running allowed command."""
-        from codegraph_mcp.mcp.tools import _handle_execute_command
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_execute_command
 
         mock_engine = AsyncMock()
 
@@ -335,7 +335,7 @@ class TestCommandSecurityValidation:
 
     def test_validate_command_allowed(self):
         """Test that allowed commands pass validation."""
-        from codegraph_mcp.mcp.tools import _validate_command
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _validate_command
 
         allowed_commands = [
             "git status",
@@ -352,7 +352,7 @@ class TestCommandSecurityValidation:
 
     def test_validate_command_blocked_dangerous(self):
         """Test that dangerous commands are blocked."""
-        from codegraph_mcp.mcp.tools import _validate_command
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _validate_command
 
         dangerous_commands = [
             "rm -rf /",
@@ -372,7 +372,7 @@ class TestCommandSecurityValidation:
 
     def test_validate_command_blocked_not_whitelisted(self):
         """Test that non-whitelisted commands are blocked."""
-        from codegraph_mcp.mcp.tools import _validate_command
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _validate_command
 
         blocked_commands = [
             "apt-get install",
@@ -388,7 +388,7 @@ class TestCommandSecurityValidation:
     @pytest.mark.asyncio
     async def test_execute_blocked_command(self, temp_repo: Path, config: Config):
         """Test that blocked commands return error."""
-        from codegraph_mcp.mcp.tools import _handle_execute_command
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_execute_command
 
         mock_engine = AsyncMock()
 
@@ -407,7 +407,7 @@ class TestPathTraversalProtection:
 
     def test_validate_path_normal(self, temp_repo: Path):
         """Test normal path validation."""
-        from codegraph_mcp.mcp.tools import _validate_path
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _validate_path
 
         # Create test file
         test_file = temp_repo / "test.py"
@@ -419,7 +419,7 @@ class TestPathTraversalProtection:
 
     def test_validate_path_traversal_blocked(self, temp_repo: Path):
         """Test that path traversal is blocked."""
-        from codegraph_mcp.mcp.tools import _validate_path
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _validate_path
 
         dangerous_paths = [
             "../../../etc/passwd",
@@ -433,7 +433,7 @@ class TestPathTraversalProtection:
 
     def test_validate_path_subdirectory(self, temp_repo: Path):
         """Test subdirectory paths are allowed."""
-        from codegraph_mcp.mcp.tools import _validate_path
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _validate_path
 
         # Create subdirectory
         subdir = temp_repo / "src" / "module"
@@ -448,7 +448,7 @@ class TestPathTraversalProtection:
     @pytest.mark.asyncio
     async def test_read_file_traversal_blocked(self, temp_repo: Path, config: Config):
         """Test read_file blocks traversal attempts."""
-        from codegraph_mcp.mcp.tools import _handle_read_file
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_read_file
 
         mock_engine = AsyncMock()
 
@@ -468,7 +468,7 @@ class TestDispatchTool:
     @pytest.mark.asyncio
     async def test_dispatch_unknown_tool(self, config: Config):
         """Test dispatching unknown tool."""
-        from codegraph_mcp.mcp.tools import _dispatch_tool
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _dispatch_tool
 
         mock_engine = AsyncMock()
 
@@ -485,7 +485,7 @@ class TestDispatchTool:
     @pytest.mark.asyncio
     async def test_dispatch_known_tool(self, config: Config):
         """Test dispatching known tool."""
-        from codegraph_mcp.mcp.tools import _dispatch_tool
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _dispatch_tool
 
         mock_engine = AsyncMock()
         mock_result = MagicMock()

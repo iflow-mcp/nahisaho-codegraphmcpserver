@@ -10,10 +10,10 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.community import CommunityDetector
-from codegraph_mcp.core.graph import GraphEngine
-from codegraph_mcp.core.graphrag import GraphRAGSearch
-from codegraph_mcp.core.parser import (
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.community import CommunityDetector
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.graphrag import GraphRAGSearch
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import (
     Entity,
     EntityType,
     Location,
@@ -269,7 +269,7 @@ class TestSemanticAnalysisIntegration:
         populated_engine,
     ):
         """Test entity descriptions can be generated."""
-        from codegraph_mcp.core.semantic import SemanticAnalyzer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.semantic import SemanticAnalyzer
 
         analyzer = SemanticAnalyzer(populated_engine)
 
@@ -286,8 +286,8 @@ class TestSemanticAnalysisIntegration:
         populated_engine,
     ):
         """Test community summaries can be generated."""
-        from codegraph_mcp.core.community import Community
-        from codegraph_mcp.core.semantic import SemanticAnalyzer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.community import Community
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.semantic import SemanticAnalyzer
 
         analyzer = SemanticAnalyzer(populated_engine)
 
@@ -319,8 +319,8 @@ class TestPromptIntegration:
         populated_engine,
     ):
         """Test code review prompt has proper structure."""
-        from codegraph_mcp.config import Config
-        from codegraph_mcp.mcp.prompts import _prompt_code_review
+        from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_code_review
 
         # Get a valid entity ID
         cursor = await populated_engine._connection.execute(
@@ -345,8 +345,8 @@ class TestPromptIntegration:
         populated_engine,
     ):
         """Test explain codebase prompt generates context."""
-        from codegraph_mcp.config import Config
-        from codegraph_mcp.mcp.prompts import _prompt_explain_codebase
+        from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_explain_codebase
 
         config = Config()
         result = await _prompt_explain_codebase(
@@ -365,8 +365,8 @@ class TestPromptIntegration:
         populated_engine,
     ):
         """Test debug issue prompt."""
-        from codegraph_mcp.config import Config
-        from codegraph_mcp.mcp.prompts import _prompt_debug_issue
+        from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_debug_issue
 
         config = Config()
         result = await _prompt_debug_issue(
@@ -384,8 +384,8 @@ class TestPromptIntegration:
         populated_engine,
     ):
         """Test test generation prompt."""
-        from codegraph_mcp.config import Config
-        from codegraph_mcp.mcp.prompts import _prompt_test_generation
+        from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_test_generation
 
         # Get a valid entity ID
         cursor = await populated_engine._connection.execute(

@@ -26,7 +26,7 @@ class TestEngineManagerSingleton:
     @pytest.mark.asyncio
     async def test_get_instance_returns_same_instance(self, temp_repo: Path):
         """Same repo path returns same manager instance."""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         # Clear any existing instances
         EngineManager._instances.clear()
@@ -42,7 +42,7 @@ class TestEngineManagerSingleton:
     @pytest.mark.asyncio
     async def test_different_paths_return_different_instances(self, tmp_path: Path):
         """Different repo paths return different manager instances."""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         # Clear any existing instances
         EngineManager._instances.clear()
@@ -63,7 +63,7 @@ class TestEngineManagerSingleton:
     @pytest.mark.asyncio
     async def test_close_all_clears_instances(self, temp_repo: Path):
         """close_all clears all manager instances."""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         EngineManager._instances.clear()
 
@@ -80,7 +80,7 @@ class TestEngineManagerCache:
     @pytest.mark.asyncio
     async def test_statistics_cache(self, temp_repo: Path):
         """Statistics are cached for TTL period."""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         EngineManager._instances.clear()
 
@@ -110,7 +110,7 @@ class TestEngineManagerCache:
     @pytest.mark.asyncio
     async def test_entity_cache(self, temp_repo: Path):
         """Entities are cached after first fetch."""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         EngineManager._instances.clear()
 
@@ -140,7 +140,7 @@ class TestEngineManagerCache:
     @pytest.mark.asyncio
     async def test_cache_invalidation(self, temp_repo: Path):
         """invalidate_cache clears all caches."""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         EngineManager._instances.clear()
 
@@ -163,7 +163,7 @@ class TestEngineManagerCache:
     @pytest.mark.asyncio
     async def test_entity_cache_size_limit(self, temp_repo: Path):
         """Entity cache is limited to 1000 entries."""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         EngineManager._instances.clear()
 
@@ -196,7 +196,7 @@ class TestEngineManagerHealthcheck:
     @pytest.mark.asyncio
     async def test_healthcheck_healthy(self, temp_repo: Path):
         """Healthcheck returns healthy status when connected."""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         EngineManager._instances.clear()
 
@@ -223,7 +223,7 @@ class TestEngineManagerHealthcheck:
     @pytest.mark.asyncio
     async def test_healthcheck_unhealthy(self, temp_repo: Path):
         """Healthcheck returns unhealthy status on error."""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         EngineManager._instances.clear()
 
@@ -252,7 +252,7 @@ class TestModuleFunctions:
     @pytest.mark.asyncio
     async def test_get_engine_convenience(self, temp_repo: Path):
         """get_engine returns engine instance."""
-        from codegraph_mcp.core.engine_manager import EngineManager, get_engine
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager, get_engine
 
         EngineManager._instances.clear()
 
@@ -271,7 +271,7 @@ class TestModuleFunctions:
     @pytest.mark.asyncio
     async def test_shutdown_all_calls_close_all(self):
         """shutdown_all delegates to EngineManager.close_all."""
-        from codegraph_mcp.core.engine_manager import EngineManager, shutdown_all
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager, shutdown_all
 
         with patch.object(EngineManager, 'close_all', new_callable=AsyncMock) as mock_close:
             await shutdown_all()

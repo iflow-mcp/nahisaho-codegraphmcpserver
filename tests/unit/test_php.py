@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.parser import EntityType, RelationType
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import EntityType, RelationType
 
 
 # Fixture path
@@ -33,7 +33,7 @@ class TestPHPExtractor:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.php import PHPExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.php import PHPExtractor
 
         # Initialize parser
         php_lang = ts.Language(ts_php.language_php())
@@ -129,7 +129,7 @@ class TestPHPExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.php import PHPExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.php import PHPExtractor
 
         php_lang = ts.Language(ts_php.language_php())
         parser = ts.Parser(php_lang)
@@ -152,7 +152,7 @@ class TestPHPExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.php import PHPExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.php import PHPExtractor
 
         php_lang = ts.Language(ts_php.language_php())
         parser = ts.Parser(php_lang)
@@ -182,7 +182,7 @@ class HelloWorld {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.php import PHPExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.php import PHPExtractor
 
         php_lang = ts.Language(ts_php.language_php())
         parser = ts.Parser(php_lang)
@@ -212,7 +212,7 @@ class User {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.php import PHPExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.php import PHPExtractor
 
         php_lang = ts.Language(ts_php.language_php())
         parser = ts.Parser(php_lang)
@@ -244,7 +244,7 @@ abstract class BaseController {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.php import PHPExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.php import PHPExtractor
 
         php_lang = ts.Language(ts_php.language_php())
         parser = ts.Parser(php_lang)

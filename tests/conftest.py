@@ -222,7 +222,7 @@ def test_config() -> dict:
 @pytest.fixture
 async def memory_db(temp_dir: Path):
     """インメモリ風SQLiteデータベース（一時ファイル使用）"""
-    from codegraph_mcp.core.graph import GraphEngine
+    from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine
 
     # Create .codegraph directory
     codegraph_dir = temp_dir / ".codegraph"
@@ -243,8 +243,8 @@ async def memory_db(temp_dir: Path):
 @pytest.fixture
 async def mcp_server(temp_dir: Path):
     """MCPサーバーインスタンス"""
-    from codegraph_mcp.config import Config
-    from codegraph_mcp.server import create_server
+    from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
+    from iflow_mcp_nahisaho_codegraph_mcp_server.server import create_server
 
     # Create .codegraph directory
     codegraph_dir = temp_dir / ".codegraph"
@@ -259,7 +259,7 @@ async def mcp_server(temp_dir: Path):
 @pytest.fixture
 async def engine_manager(temp_dir: Path):
     """EngineManagerインスタンス"""
-    from codegraph_mcp.core.engine_manager import EngineManager
+    from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
     # Clear any existing instances
     EngineManager._instances.clear()

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.parser import EntityType, RelationType
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import EntityType, RelationType
 
 
 # Fixture path
@@ -33,7 +33,7 @@ class TestRubyExtractor:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.ruby import RubyExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.ruby import RubyExtractor
 
         # Initialize parser
         ruby_lang = ts.Language(ts_ruby.language())
@@ -143,7 +143,7 @@ class TestRubyExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.ruby import RubyExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.ruby import RubyExtractor
 
         ruby_lang = ts.Language(ts_ruby.language())
         parser = ts.Parser(ruby_lang)
@@ -166,7 +166,7 @@ class TestRubyExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.ruby import RubyExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.ruby import RubyExtractor
 
         ruby_lang = ts.Language(ts_ruby.language())
         parser = ts.Parser(ruby_lang)
@@ -196,7 +196,7 @@ end
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.ruby import RubyExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.ruby import RubyExtractor
 
         ruby_lang = ts.Language(ts_ruby.language())
         parser = ts.Parser(ruby_lang)
@@ -234,7 +234,7 @@ end
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.ruby import RubyExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.ruby import RubyExtractor
 
         ruby_lang = ts.Language(ts_ruby.language())
         parser = ts.Parser(ruby_lang)
@@ -268,7 +268,7 @@ end
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.ruby import RubyExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.ruby import RubyExtractor
 
         ruby_lang = ts.Language(ts_ruby.language())
         parser = ts.Parser(ruby_lang)

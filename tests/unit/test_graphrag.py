@@ -10,13 +10,13 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from codegraph_mcp.core.graphrag import (
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.graphrag import (
     GlobalSearchResult,
     GraphRAGSearch,
     LocalSearchResult,
     SearchResult,
 )
-from codegraph_mcp.core.parser import Entity, EntityType, Location
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import Entity, EntityType, Location
 
 
 class TestSearchResult:

@@ -9,13 +9,13 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.graph import (
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import (
     GraphEngine,
     GraphQuery,
     GraphStatistics,
     QueryResult,
 )
-from codegraph_mcp.core.parser import (
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import (
     Entity,
     EntityType,
     Location,

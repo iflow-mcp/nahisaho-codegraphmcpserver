@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.parser import EntityType, RelationType
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import EntityType, RelationType
 
 
 # Fixture path
@@ -33,7 +33,7 @@ class TestCSharpExtractor:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.csharp import CSharpExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.csharp import CSharpExtractor
 
         # Initialize parser
         csharp_lang = ts.Language(ts_csharp.language())
@@ -135,7 +135,7 @@ class TestCSharpExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.csharp import CSharpExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.csharp import CSharpExtractor
 
         csharp_lang = ts.Language(ts_csharp.language())
         parser = ts.Parser(csharp_lang)
@@ -158,7 +158,7 @@ class TestCSharpExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.csharp import CSharpExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.csharp import CSharpExtractor
 
         csharp_lang = ts.Language(ts_csharp.language())
         parser = ts.Parser(csharp_lang)
@@ -190,7 +190,7 @@ public class HelloWorld
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.csharp import CSharpExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.csharp import CSharpExtractor
 
         csharp_lang = ts.Language(ts_csharp.language())
         parser = ts.Parser(csharp_lang)
@@ -220,7 +220,7 @@ public class Container<T>
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.csharp import CSharpExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.csharp import CSharpExtractor
 
         csharp_lang = ts.Language(ts_csharp.language())
         parser = ts.Parser(csharp_lang)

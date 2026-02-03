@@ -7,7 +7,7 @@ ASTパーサーの単体テスト。
 
 from pathlib import Path
 
-from codegraph_mcp.core.parser import (
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import (
     ASTParser,
     Entity,
     EntityType,

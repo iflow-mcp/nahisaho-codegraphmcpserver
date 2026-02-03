@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.indexer import FileInfo, Indexer, IndexResult
-from codegraph_mcp.core.parser import ASTParser
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.indexer import FileInfo, Indexer, IndexResult
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import ASTParser
 
 
 # Fixtures

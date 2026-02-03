@@ -11,9 +11,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from codegraph_mcp.config import Config
-from codegraph_mcp.core.graph import GraphStatistics, QueryResult
-from codegraph_mcp.core.parser import Entity, EntityType, Location
+from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphStatistics, QueryResult
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import Entity, EntityType, Location
 
 
 # Fixtures
@@ -71,7 +71,7 @@ class TestPromptDispatch:
         config: Config,
     ):
         """Test dispatching known prompt."""
-        from codegraph_mcp.mcp.prompts import _dispatch_prompt
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _dispatch_prompt
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = mock_entity
@@ -92,7 +92,7 @@ class TestPromptDispatch:
     @pytest.mark.asyncio
     async def test_dispatch_unknown_prompt(self, config: Config):
         """Test dispatching unknown prompt."""
-        from codegraph_mcp.mcp.prompts import _dispatch_prompt
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _dispatch_prompt
 
         mock_engine = AsyncMock()
 
@@ -118,7 +118,7 @@ class TestCodeReviewPrompt:
         config: Config,
     ):
         """Test code review with existing entity."""
-        from codegraph_mcp.mcp.prompts import _prompt_code_review
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_code_review
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = mock_entity
@@ -139,7 +139,7 @@ class TestCodeReviewPrompt:
     @pytest.mark.asyncio
     async def test_code_review_entity_not_found(self, config: Config):
         """Test code review with non-existent entity."""
-        from codegraph_mcp.mcp.prompts import _prompt_code_review
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_code_review
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = None
@@ -165,7 +165,7 @@ class TestExplainCodebasePrompt:
         config: Config,
     ):
         """Test explain codebase prompt."""
-        from codegraph_mcp.mcp.prompts import _prompt_explain_codebase
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_explain_codebase
 
         mock_engine = AsyncMock()
         mock_engine.get_statistics.return_value = mock_stats
@@ -195,7 +195,7 @@ class TestImplementFeaturePrompt:
     @pytest.mark.asyncio
     async def test_implement_feature(self, config: Config):
         """Test implement feature prompt."""
-        from codegraph_mcp.mcp.prompts import _prompt_implement_feature
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_implement_feature
 
         mock_engine = AsyncMock()
         mock_result = QueryResult(entities=[], relations=[])
@@ -220,7 +220,7 @@ class TestDebugIssuePrompt:
     @pytest.mark.asyncio
     async def test_debug_issue(self, config: Config):
         """Test debug issue prompt."""
-        from codegraph_mcp.mcp.prompts import _prompt_debug_issue
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_debug_issue
 
         mock_engine = AsyncMock()
         mock_result = QueryResult(entities=[], relations=[])
@@ -253,7 +253,7 @@ class TestRefactorGuidancePrompt:
         config: Config,
     ):
         """Test refactor guidance prompt."""
-        from codegraph_mcp.mcp.prompts import _prompt_refactor_guidance
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_refactor_guidance
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = mock_entity
@@ -273,7 +273,7 @@ class TestRefactorGuidancePrompt:
     @pytest.mark.asyncio
     async def test_refactor_guidance_entity_not_found(self, config: Config):
         """Test refactor guidance with non-existent entity."""
-        from codegraph_mcp.mcp.prompts import _prompt_refactor_guidance
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_refactor_guidance
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = None
@@ -299,7 +299,7 @@ class TestTestGenerationPrompt:
         config: Config,
     ):
         """Test test generation prompt."""
-        from codegraph_mcp.mcp.prompts import _prompt_test_generation
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_test_generation
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = mock_entity
@@ -319,7 +319,7 @@ class TestTestGenerationPrompt:
     @pytest.mark.asyncio
     async def test_test_generation_entity_not_found(self, config: Config):
         """Test test generation with non-existent entity."""
-        from codegraph_mcp.mcp.prompts import _prompt_test_generation
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_test_generation
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = None
@@ -342,7 +342,7 @@ class TestPromptRegistration:
         """Test registering prompts with server."""
         from mcp.server import Server
 
-        from codegraph_mcp.mcp.prompts import register
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import register
 
         server = Server("test")
         register(server, config)

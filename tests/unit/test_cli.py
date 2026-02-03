@@ -15,7 +15,7 @@ class TestCLIParser:
 
     def test_watch_command_default_args(self):
         """Test watch command with default arguments."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
         args = parser.parse_args(["watch"])
@@ -27,7 +27,7 @@ class TestCLIParser:
 
     def test_watch_command_with_path(self):
         """Test watch command with custom path."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
         args = parser.parse_args(["watch", "/tmp/test"])
@@ -37,7 +37,7 @@ class TestCLIParser:
 
     def test_watch_command_with_debounce(self):
         """Test watch command with custom debounce."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
         args = parser.parse_args(["watch", "--debounce", "2.5"])
@@ -46,7 +46,7 @@ class TestCLIParser:
 
     def test_watch_command_with_community(self):
         """Test watch command with community flag."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
         args = parser.parse_args(["watch", "--community"])
@@ -55,7 +55,7 @@ class TestCLIParser:
 
     def test_all_commands_available(self):
         """Test that all expected commands are available."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
 
@@ -82,7 +82,7 @@ class TestMainFunction:
 
     def test_main_no_args(self):
         """Test main with no arguments prints help."""
-        from codegraph_mcp.__main__ import main
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import main
 
         with patch('sys.argv', ['codegraph-mcp']):
             result = main()
@@ -90,7 +90,7 @@ class TestMainFunction:
 
     def test_main_version(self):
         """Test main with --version flag."""
-        from codegraph_mcp.__main__ import main
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import main
 
         with patch('sys.argv', ['codegraph-mcp', '--version']):
             with pytest.raises(SystemExit) as exc_info:
@@ -99,7 +99,7 @@ class TestMainFunction:
 
     def test_commands_dict_contains_watch(self):
         """Test that commands dictionary includes watch."""
-        from codegraph_mcp.__main__ import cmd_watch
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import cmd_watch
 
         # Verify cmd_watch exists and is callable
         assert callable(cmd_watch)

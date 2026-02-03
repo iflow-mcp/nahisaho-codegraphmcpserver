@@ -11,8 +11,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from codegraph_mcp.config import Config
-from codegraph_mcp.server import create_server
+from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
+from iflow_mcp_nahisaho_codegraph_mcp_server.server import create_server
 
 
 class TestMCPServerIntegration:
@@ -68,7 +68,7 @@ def main():
     @pytest.mark.asyncio
     async def test_tool_execution(self, indexed_repo: Path):
         """ツールが正しく実行されることを確認"""
-        from codegraph_mcp.mcp.tools import _handle_read_file
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_read_file
 
         config = Config(repo_path=indexed_repo)
         mock_engine = AsyncMock()
@@ -94,7 +94,7 @@ def main():
     @pytest.mark.asyncio
     async def test_prompt_generation(self, indexed_repo: Path):
         """プロンプトが正しく生成されることを確認"""
-        from codegraph_mcp.mcp.prompts import _prompt_code_review
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.prompts import _prompt_code_review
 
         config = Config(repo_path=indexed_repo)
         mock_engine = AsyncMock()
@@ -123,7 +123,7 @@ class TestMCPProtocol:
     @pytest.mark.asyncio
     async def test_stdio_transport(self, tmp_path: Path):
         """stdioトランスポートが設定できることを確認"""
-        from codegraph_mcp.server import run_server_async
+        from iflow_mcp_nahisaho_codegraph_mcp_server.server import run_server_async
 
         # Just verify the function exists and has correct signature
         import inspect
@@ -136,7 +136,7 @@ class TestMCPProtocol:
     @pytest.mark.asyncio
     async def test_sse_transport(self, tmp_path: Path):
         """SSEトランスポートが設定できることを確認"""
-        from codegraph_mcp.server import run_server_async
+        from iflow_mcp_nahisaho_codegraph_mcp_server.server import run_server_async
 
         import inspect
         sig = inspect.signature(run_server_async)
@@ -147,7 +147,7 @@ class TestMCPProtocol:
     @pytest.mark.asyncio
     async def test_error_handling(self, tmp_path: Path):
         """エラーハンドリングが正しく動作することを確認"""
-        from codegraph_mcp.mcp.tools import _dispatch_tool
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _dispatch_tool
 
         config = Config(repo_path=tmp_path)
         mock_engine = AsyncMock()
@@ -176,7 +176,7 @@ class TestToolHandlers:
     @pytest.mark.asyncio
     async def test_query_codebase_handler(self, config: Config):
         """query_codebase が正しく動作"""
-        from codegraph_mcp.mcp.tools import _handle_query_codebase
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_query_codebase
 
         mock_engine = AsyncMock()
         mock_result = MagicMock()
@@ -195,7 +195,7 @@ class TestToolHandlers:
     @pytest.mark.asyncio
     async def test_find_dependencies_handler(self, config: Config):
         """find_dependencies が正しく動作"""
-        from codegraph_mcp.mcp.tools import _handle_find_dependencies
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_find_dependencies
 
         mock_engine = AsyncMock()
         mock_result = MagicMock()
@@ -213,7 +213,7 @@ class TestToolHandlers:
     @pytest.mark.asyncio
     async def test_global_search_handler(self, config: Config):
         """global_search が正しく動作"""
-        from codegraph_mcp.mcp.tools import _handle_global_search
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_global_search
 
         mock_engine = AsyncMock()
 
@@ -241,7 +241,7 @@ class TestToolHandlers:
     @pytest.mark.asyncio
     async def test_reindex_handler(self, config: Config):
         """reindex_repository が正しく動作"""
-        from codegraph_mcp.mcp.tools import _handle_reindex
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.tools import _handle_reindex
 
         mock_engine = AsyncMock()
 
@@ -272,7 +272,7 @@ class TestEngineManagerIntegration:
     @pytest.mark.asyncio
     async def test_engine_manager_with_real_db(self, tmp_path: Path):
         """EngineManagerが実際のDBで動作することを確認"""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         # Clear instances
         EngineManager._instances.clear()
@@ -293,7 +293,7 @@ class TestEngineManagerIntegration:
     @pytest.mark.asyncio
     async def test_cache_invalidation_on_reindex(self, tmp_path: Path):
         """reindex後にキャッシュが無効化されることを確認"""
-        from codegraph_mcp.core.engine_manager import EngineManager
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.engine_manager import EngineManager
 
         EngineManager._instances.clear()
 

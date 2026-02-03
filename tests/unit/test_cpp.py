@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.parser import EntityType, RelationType
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import EntityType, RelationType
 
 
 # Fixture path
@@ -33,7 +33,7 @@ class TestCppExtractor:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.cpp import CppExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.cpp import CppExtractor
 
         # Initialize parser
         cpp_lang = ts.Language(ts_cpp.language())
@@ -125,7 +125,7 @@ class TestCppExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.cpp import CppExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.cpp import CppExtractor
 
         cpp_lang = ts.Language(ts_cpp.language())
         parser = ts.Parser(cpp_lang)
@@ -148,7 +148,7 @@ class TestCppExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.cpp import CppExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.cpp import CppExtractor
 
         cpp_lang = ts.Language(ts_cpp.language())
         parser = ts.Parser(cpp_lang)
@@ -176,7 +176,7 @@ int main() {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.cpp import CppExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.cpp import CppExtractor
 
         cpp_lang = ts.Language(ts_cpp.language())
         parser = ts.Parser(cpp_lang)
@@ -208,7 +208,7 @@ private:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.cpp import CppExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.cpp import CppExtractor
 
         cpp_lang = ts.Language(ts_cpp.language())
         parser = ts.Parser(cpp_lang)
@@ -239,7 +239,7 @@ namespace MyApp {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.cpp import CppExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.cpp import CppExtractor
 
         cpp_lang = ts.Language(ts_cpp.language())
         parser = ts.Parser(cpp_lang)

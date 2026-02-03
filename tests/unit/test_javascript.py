@@ -9,7 +9,7 @@ Task: TASK-052
 
 import pytest
 
-from codegraph_mcp.languages.javascript import JavaScriptExtractor
+from iflow_mcp_nahisaho_codegraph_mcp_server.languages.javascript import JavaScriptExtractor
 
 
 class TestJavaScriptExtractor:
@@ -51,7 +51,7 @@ class TestJavaScriptExtractor:
 
     def test_extractor_inherits_base(self, extractor: JavaScriptExtractor) -> None:
         """Test that extractor inherits from BaseExtractor."""
-        from codegraph_mcp.languages.config import BaseExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.config import BaseExtractor
         assert isinstance(extractor, BaseExtractor)
 
     def test_extractor_has_extract_method(self, extractor: JavaScriptExtractor) -> None:
@@ -74,7 +74,7 @@ class TestJavaScriptExtractorRegistration:
 
     def test_extractor_is_registered(self) -> None:
         """Test that JavaScript extractor is registered."""
-        from codegraph_mcp.languages.config import get_extractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.config import get_extractor
         extractor = get_extractor("javascript")
         assert extractor is not None
         assert isinstance(extractor, JavaScriptExtractor)

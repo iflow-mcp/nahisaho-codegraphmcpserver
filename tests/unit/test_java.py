@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.parser import EntityType, RelationType
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import EntityType, RelationType
 
 
 # Fixture path
@@ -33,7 +33,7 @@ class TestJavaExtractor:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.java import JavaExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.java import JavaExtractor
 
         # Initialize parser
         java_lang = ts.Language(ts_java.language())
@@ -159,7 +159,7 @@ class TestJavaExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.java import JavaExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.java import JavaExtractor
 
         java_lang = ts.Language(ts_java.language())
         parser = ts.Parser(java_lang)
@@ -183,7 +183,7 @@ class TestJavaExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.java import JavaExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.java import JavaExtractor
 
         java_lang = ts.Language(ts_java.language())
         parser = ts.Parser(java_lang)
@@ -215,7 +215,7 @@ public class Outer {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.java import JavaExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.java import JavaExtractor
 
         java_lang = ts.Language(ts_java.language())
         parser = ts.Parser(java_lang)

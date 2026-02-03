@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.parser import EntityType, RelationType
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import EntityType, RelationType
 
 
 # Fixture path
@@ -33,7 +33,7 @@ class TestHCLExtractor:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.hcl import HCLExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.hcl import HCLExtractor
 
         # Initialize parser
         hcl_lang = ts.Language(ts_hcl.language())
@@ -112,7 +112,7 @@ class TestHCLExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.hcl import HCLExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.hcl import HCLExtractor
 
         hcl_lang = ts.Language(ts_hcl.language())
         parser = ts.Parser(hcl_lang)
@@ -135,7 +135,7 @@ class TestHCLExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.hcl import HCLExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.hcl import HCLExtractor
 
         hcl_lang = ts.Language(ts_hcl.language())
         parser = ts.Parser(hcl_lang)
@@ -163,7 +163,7 @@ resource "aws_s3_bucket" "example" {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.hcl import HCLExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.hcl import HCLExtractor
 
         hcl_lang = ts.Language(ts_hcl.language())
         parser = ts.Parser(hcl_lang)
@@ -193,7 +193,7 @@ variable "region" {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.hcl import HCLExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.hcl import HCLExtractor
 
         hcl_lang = ts.Language(ts_hcl.language())
         parser = ts.Parser(hcl_lang)
@@ -223,7 +223,7 @@ locals {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.hcl import HCLExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.hcl import HCLExtractor
 
         hcl_lang = ts.Language(ts_hcl.language())
         parser = ts.Parser(hcl_lang)
@@ -252,7 +252,7 @@ module "vpc" {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.hcl import HCLExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.hcl import HCLExtractor
 
         hcl_lang = ts.Language(ts_hcl.language())
         parser = ts.Parser(hcl_lang)

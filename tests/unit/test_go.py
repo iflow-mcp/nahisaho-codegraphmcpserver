@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.core.parser import EntityType, RelationType
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import EntityType, RelationType
 
 
 # Fixture path
@@ -33,7 +33,7 @@ class TestGoExtractor:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.go import GoExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.go import GoExtractor
 
         # Initialize parser
         go_lang = ts.Language(ts_go.language())
@@ -166,7 +166,7 @@ class TestGoExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.go import GoExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.go import GoExtractor
 
         go_lang = ts.Language(ts_go.language())
         parser = ts.Parser(go_lang)
@@ -190,7 +190,7 @@ class TestGoExtractorEdgeCases:
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.go import GoExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.go import GoExtractor
 
         go_lang = ts.Language(ts_go.language())
         parser = ts.Parser(go_lang)
@@ -219,7 +219,7 @@ func main() {
 
         import tree_sitter as ts
 
-        from codegraph_mcp.languages.go import GoExtractor
+        from iflow_mcp_nahisaho_codegraph_mcp_server.languages.go import GoExtractor
 
         go_lang = ts.Language(ts_go.language())
         parser = ts.Parser(go_lang)

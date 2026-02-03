@@ -11,9 +11,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from codegraph_mcp.config import Config
-from codegraph_mcp.core.graph import GraphStatistics
-from codegraph_mcp.core.parser import Entity, EntityType, Location
+from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphStatistics
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import Entity, EntityType, Location
 
 
 # Fixtures
@@ -67,7 +67,7 @@ class TestResourceDispatch:
     @pytest.mark.asyncio
     async def test_dispatch_entity_resource(self, mock_entity: Entity):
         """Test dispatching entity resource."""
-        from codegraph_mcp.mcp.resources import _dispatch_resource
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _dispatch_resource
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = mock_entity
@@ -86,7 +86,7 @@ class TestResourceDispatch:
     @pytest.mark.asyncio
     async def test_dispatch_stats_resource(self, mock_stats: GraphStatistics):
         """Test dispatching stats resource."""
-        from codegraph_mcp.mcp.resources import _dispatch_resource
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _dispatch_resource
 
         mock_engine = AsyncMock()
         mock_engine.get_statistics.return_value = mock_stats
@@ -100,7 +100,7 @@ class TestResourceDispatch:
     @pytest.mark.asyncio
     async def test_dispatch_unknown_resource(self):
         """Test dispatching unknown resource."""
-        from codegraph_mcp.mcp.resources import _dispatch_resource
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _dispatch_resource
 
         mock_engine = AsyncMock()
 
@@ -120,7 +120,7 @@ class TestEntityResource:
     @pytest.mark.asyncio
     async def test_read_entity_found(self, mock_entity: Entity):
         """Test reading existing entity."""
-        from codegraph_mcp.mcp.resources import _read_entity
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _read_entity
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = mock_entity
@@ -137,7 +137,7 @@ class TestEntityResource:
     @pytest.mark.asyncio
     async def test_read_entity_not_found(self):
         """Test reading non-existent entity."""
-        from codegraph_mcp.mcp.resources import _read_entity
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _read_entity
 
         mock_engine = AsyncMock()
         mock_engine.get_entity.return_value = None
@@ -150,7 +150,7 @@ class TestEntityResource:
     @pytest.mark.asyncio
     async def test_read_entity_with_relations(self, mock_entity: Entity):
         """Test reading entity with relations."""
-        from codegraph_mcp.mcp.resources import _read_entity
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _read_entity
 
         caller = Entity(
             id="caller_func",
@@ -185,7 +185,7 @@ class TestFileGraphResource:
     @pytest.mark.asyncio
     async def test_read_file_graph(self):
         """Test reading file graph."""
-        from codegraph_mcp.mcp.resources import _read_file_graph
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _read_file_graph
 
         mock_engine = AsyncMock()
 
@@ -217,7 +217,7 @@ class TestFileGraphResource:
     @pytest.mark.asyncio
     async def test_read_file_graph_empty(self):
         """Test reading empty file graph."""
-        from codegraph_mcp.mcp.resources import _read_file_graph
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _read_file_graph
 
         mock_engine = AsyncMock()
         mock_cursor = AsyncMock()
@@ -239,7 +239,7 @@ class TestStatsResource:
     @pytest.mark.asyncio
     async def test_read_stats(self, mock_stats: GraphStatistics):
         """Test reading statistics."""
-        from codegraph_mcp.mcp.resources import _read_stats
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _read_stats
 
         mock_engine = AsyncMock()
         mock_engine.get_statistics.return_value = mock_stats
@@ -262,7 +262,7 @@ class TestCommunityResource:
     @pytest.mark.asyncio
     async def test_read_community_found(self):
         """Test reading existing community."""
-        from codegraph_mcp.mcp.resources import _read_community
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _read_community
 
         mock_engine = AsyncMock()
 
@@ -297,7 +297,7 @@ class TestCommunityResource:
     @pytest.mark.asyncio
     async def test_read_community_not_found(self):
         """Test reading non-existent community."""
-        from codegraph_mcp.mcp.resources import _read_community
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import _read_community
 
         mock_engine = AsyncMock()
         mock_cursor = AsyncMock()
@@ -319,7 +319,7 @@ class TestResourceRegistration:
         """Test registering resources with server."""
         from mcp.server import Server
 
-        from codegraph_mcp.mcp.resources import register
+        from iflow_mcp_nahisaho_codegraph_mcp_server.mcp.resources import register
 
         server = Server("test")
         register(server, config)

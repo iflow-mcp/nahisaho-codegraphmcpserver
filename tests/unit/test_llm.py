@@ -10,13 +10,13 @@ from unittest.mock import patch
 
 import pytest
 
-from codegraph_mcp.core.llm import (
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.llm import (
     LLMClient,
     LLMConfig,
     LLMResponse,
     RuleBasedProvider,
 )
-from codegraph_mcp.core.parser import Entity, EntityType, Location
+from iflow_mcp_nahisaho_codegraph_mcp_server.core.parser import Entity, EntityType, Location
 
 
 class TestLLMConfig:
@@ -151,7 +151,7 @@ class TestLLMClient:
     @pytest.mark.asyncio
     async def test_generate_community_summary(self):
         """Test community summary generation."""
-        from codegraph_mcp.core.community import Community
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.community import Community
 
         client = LLMClient(fallback_to_rules=True)
 

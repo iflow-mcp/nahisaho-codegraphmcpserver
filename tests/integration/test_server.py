@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from codegraph_mcp.config import Config
+from iflow_mcp_nahisaho_codegraph_mcp_server.config import Config
 
 
 # Fixtures
@@ -46,7 +46,7 @@ class TestServerCreation:
 
     def test_create_server(self, config: Config):
         """Test creating MCP server."""
-        from codegraph_mcp.server import create_server
+        from iflow_mcp_nahisaho_codegraph_mcp_server.server import create_server
 
         server = create_server(config)
 
@@ -55,7 +55,7 @@ class TestServerCreation:
 
     def test_server_has_tools(self, config: Config):
         """Test server has tools registered."""
-        from codegraph_mcp.server import create_server
+        from iflow_mcp_nahisaho_codegraph_mcp_server.server import create_server
 
         server = create_server(config)
 
@@ -70,7 +70,7 @@ class TestCLI:
 
     def test_parser_creation(self):
         """Test CLI parser creation."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
 
@@ -79,7 +79,7 @@ class TestCLI:
 
     def test_parser_serve_command(self):
         """Test parsing serve command."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
         args = parser.parse_args(["serve", "--repo", "/tmp/repo"])
@@ -89,7 +89,7 @@ class TestCLI:
 
     def test_parser_index_command(self):
         """Test parsing index command."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
         args = parser.parse_args(["index", "/tmp/repo"])
@@ -99,7 +99,7 @@ class TestCLI:
 
     def test_parser_query_command(self):
         """Test parsing query command."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
         args = parser.parse_args(["query", "find functions"])
@@ -109,7 +109,7 @@ class TestCLI:
 
     def test_parser_stats_command(self):
         """Test parsing stats command."""
-        from codegraph_mcp.__main__ import create_parser
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import create_parser
 
         parser = create_parser()
         args = parser.parse_args(["stats", "/tmp/repo"])
@@ -121,7 +121,7 @@ class TestCLI:
         """Test main with no command shows help."""
         import sys
 
-        from codegraph_mcp.__main__ import main
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import main
 
         old_argv = sys.argv
         sys.argv = ["codegraph-mcp"]
@@ -141,7 +141,7 @@ class TestIndexCommand:
         """Test index command."""
         import argparse
 
-        from codegraph_mcp.__main__ import cmd_index
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import cmd_index
 
         args = argparse.Namespace(
             path=temp_repo,
@@ -164,7 +164,7 @@ class TestStatsCommand:
         import argparse
 
         # First index the repo
-        from codegraph_mcp.__main__ import cmd_index, cmd_stats
+        from iflow_mcp_nahisaho_codegraph_mcp_server.__main__ import cmd_index, cmd_stats
         index_args = argparse.Namespace(
             path=temp_repo,
             full=False,
@@ -188,8 +188,8 @@ class TestFullPipeline:
     @pytest.mark.asyncio
     async def test_index_and_query(self, temp_repo: Path):
         """Test indexing and then querying."""
-        from codegraph_mcp.core.graph import GraphEngine, GraphQuery
-        from codegraph_mcp.core.indexer import Indexer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine, GraphQuery
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.indexer import Indexer
 
         # Index
         indexer = Indexer()
@@ -215,8 +215,8 @@ class TestFullPipeline:
     @pytest.mark.asyncio
     async def test_index_and_find_callers(self, temp_repo: Path):
         """Test indexing and finding callers."""
-        from codegraph_mcp.core.graph import GraphEngine
-        from codegraph_mcp.core.indexer import Indexer
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.graph import GraphEngine
+        from iflow_mcp_nahisaho_codegraph_mcp_server.core.indexer import Indexer
 
         # Index
         indexer = Indexer()
